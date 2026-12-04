@@ -140,6 +140,43 @@
             <canvas id="grafico-precios" height="120"></canvas>
         </section>
 
+
+        <!-- Buscador reactivo del menú implementado con Vue 3 y conectado a /api/menu -->
+        <section id="app-vue-menu" class="container my-4 p-3 border rounded bg-light">
+            <h2 class="h4 text-center mb-3">Buscador rápido del menú (Vue 3)</h2>
+
+            <div class="row g-2 mb-3">
+                <div class="col-12 col-md-8">
+                    <input
+                        type="text"
+                        class="form-control"
+                        v-model="busqueda"
+                        placeholder="Buscar producto (ej. Espresso, Cold, Croissant)...">
+                </div>
+                <div class="col-12 col-md-4 d-flex align-items-center">
+                    <span class="badge bg-dark w-100 py-2">
+                        Mostrando {{ productosFiltrados.length }} de {{ productos.length }} productos
+                    </span>
+                </div>
+            </div>
+
+            <p v-if="errorCarga" class="text-danger small mb-2">{{ errorCarga }}</p>
+
+            <div class="row g-2" v-if="productosFiltrados.length > 0">
+                <div class="col-12 col-md-6" v-for="item in productosFiltrados" :key="item.id || item.nombre">
+                    <div class="p-2 border rounded bg-white d-flex justify-content-between align-items-center">
+                        <div>
+                            <strong>{{ item.nombre }}</strong>
+                            <div class="small text-muted">{{ item.descripcion }}</div>
+                        </div>
+                        <span class="badge bg-secondary">${{ Number(item.precio).toFixed(2) }}</span>
+                    </div>
+                </div>
+            </div>
+
+            <p v-else class="text-muted small mb-0">No se encontraron productos con ese nombre.</p>
+        </section>
+
         <!-- PANEL LATERAL DEL CARRITO -->
         <aside class="panel-carrito">
             <h2>🛒 Tu Pedido</h2>
@@ -171,6 +208,47 @@
     <footer>
         <p>&copy; 2026 Café Aurea. Todos los derechos reservados.</p>
     </footer>
+
+
+    <!-- Vue 3 CDN oficial -->
+    <script src="https://unpkg.com/vue@3/dist/vue.global.prod.js"></script>
+    <script>
+        // Instancia Vue 3 que carga /api/menu y filtra productos al escribir
+        const contenedorVue = document.querySelector('#app-vue-menu');
+        if (contenedorVue && typeof Vue !== 'undefined') {
+            const { createApp } = Vue;
+
+            createApp({
+                data() {
+                    return {
+                        productos: [],
+                        busqueda: '',
+                        errorCarga: ''
+                    };
+                },
+                computed: {
+                    productosFiltrados() {
+                        const texto = this.busqueda.trim().toLowerCase();
+                        if (!texto) return this.productos;
+                        return this.productos.filter((p) =>
+                            (p.nombre || '').toLowerCase().includes(texto) ||
+                            (p.descripcion || '').toLowerCase().includes(texto)
+                        );
+                    }
+                },
+                async mounted() {
+                    try {
+                        const respuesta = await fetch('/api/menu');
+                        if (!respuesta.ok) throw new Error('Error HTTP ' + respuesta.status);
+                        this.productos = await respuesta.json();
+                    } catch (err) {
+                        console.error('Error cargando menú en Vue:', err);
+                        this.errorCarga = 'No se pudieron cargar los productos desde /api/menu.';
+                    }
+                }
+            }).mount('#app-vue-menu');
+        }
+    </script>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
     <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>

@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Café Aurea - Cafetería de especialidad y tostado artesanal.">
+    <title>Café Aurea | Inicio</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>☕</text></svg>" type="image/svg+xml">
+    <link rel="icon" href="favicon.jpg" type="image/jpeg">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <header>
+        <div class="logo-container">
+            <span class="logo-icon">☕</span>
+            <h1>Café Aurea</h1>
+        </div>
+
+        <!-- Botón de Menú Hamburguesa (Parte A) -->
+        <button class="menu-toggle" aria-label="Abrir menú">☰</button>
+
+        <nav>
+            <ul class="nav-links">
+                <li><a href="index.html">Inicio</a></li>
+                <li><a href="menu.html">Menú</a></li>
+                <li><a href="nosotros.html">Nosotros</a></li>
+                <li><a href="contacto.html">Contáctanos</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section>
+            <h1>Bienvenidos a la Experiencia del Buen Café</h1>
+            <p>En Café Aurea seleccionamos los mejores granos de origen ético cosechados en fincas sostenibles. Nuestro proceso de tostado resalta las notas aromáticas para ofrecerte  taza inolvidable.</p>
+        </section>
+
+        <!-- Audio de fondo en loop (Parte D) -->
+  <section class="seccion-audio">
+    <h3>Ambiente Musical</h3>
+    <audio id="musica-fondo" loop>
+        <source src="audio/ambiente-cafe_2.mp3" type="audio/mp4">
+        <source src="audio/ambiente-cafe_2.mp3" type="audio/mp3">
+        Tu navegador no soporta el elemento de audio.
+    </audio>
+    <button id="btn-musica" class="btn">🎵 Activar Música de Fondo</button>
+</section>
+
+
+
+        <!-- Gráfico dibujado con Canvas (Parte E) -->
+        <section class="seccion-canvas">
+            <h3>Sello de Calidad</h3>
+            <canvas id="selloCanvas" width="150" height="150"></canvas>
+        </section>
+
+        <section>
+            <h2>Nuestra Galería</h2>
+            <div class="galeria-grid">
+                <img src="https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?w=500" alt="Taza de café cappuccino recién preparada">
+                <img src="https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?w=500" alt="Granos de café tostados sobre mesa de madera">
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Café Aurea. Todos los derechos reservados.</p>
+    </footer>
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="js/jquery.js"></script>
+    <script src="js/app.js" defer></script>
+</body>
+</html>

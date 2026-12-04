@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Conoce la historia y el compromiso sostenible de Café Aurea.">
+    <title>Café Aurea | Nosotros</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>☕</text></svg>" type="image/svg+xml">
+    <link rel="icon" href="favicon.jpg" type="image/jpeg">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <header>
+        <div class="logo-container">
+            <span class="logo-icon">☕</span>
+            <h1>Café Aurea</h1>
+        </div>
+
+        <!-- Botón de Menú Hamburguesa (Parte A) -->
+        <button class="menu-toggle" aria-label="Abrir menú">☰</button>
+
+        <nav>
+            <ul class="nav-links">
+                <li><a href="index.html">Inicio</a></li>
+                <li><a href="menu.html">Menú</a></li>
+                <li><a href="nosotros.html">Nosotros</a></li>
+                <li><a href="contacto.html">Contáctanos</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section>
+            <h2>Sobre Nosotros</h2>
+            <p>Nacimos en 2020 con el objetivo de promover el comercio justo y conectar directamente a los productores de café local con los clientes que valoran una excelente preparación.</p>
+            <h3>Nuestros Valores</h3>
+            <ol>
+                <li>Comercio justo con caficultores locales.</li>
+                <li>Sostenibilidad ambiental en todos nuestros empaques.</li>
+                <li>Capacitación continua para nuestros baristas.</li>
+            </ol>
+        </section>
+
+        <!-- Video en HTML5 sin controles por defecto (Parte C) -->
+        <section class="seccion-video">
+            <h2>Conoce Nuestro Proceso</h2>
+            <video id="video-negocio" width="100%">
+                <source src="video/cafe-proceso.mp4" type="video/mp4">
+                Tu navegador no soporta el elemento de video.
+            </video>
+            <button id="btn-video" class="btn">Reproducir</button>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Café Aurea. Todos los derechos reservados.</p>
+    </footer>
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="js/jquery.js"></script>
+    <script src="js/app.js" defer></script>
+</body>
+</html>

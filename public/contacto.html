@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Página de contacto y consultas para clientes de Café Aurea.">
+    <title>Café Aurea | Contáctanos</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>☕</text></svg>" type="image/svg+xml">
+    <link rel="icon" href="favicon.jpg" type="image/jpeg">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <header>
+        <div class="logo-container">
+            <span class="logo-icon">☕</span>
+            <h1>Café Aurea</h1>
+        </div>
+
+        <!-- Botón de Menú Hamburguesa (Parte A) -->
+        <button class="menu-toggle" aria-label="Abrir menú">☰</button>
+
+        <nav>
+            <ul class="nav-links">
+                <li><a href="index.html">Inicio</a></li>
+                <li><a href="menu.html">Menú</a></li>
+                <li><a href="nosotros.html">Nosotros</a></li>
+                <li><a href="contacto.html">Contáctanos</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section>
+            <h2>Ponte en Contacto</h2>
+            <p>Envíanos tus preguntas, comentarios o solicitudes de eventos a través de este formulario.</p>
+
+            <form id="contacto-form" class="form-tarjeta" novalidate>
+                <!-- Nombre -->
+                <div class="campo-grupo">
+                    <label for="nombre" class="form-label">Nombre Completo:</label>
+                    <input type="text" id="nombre" name="nombre" class="form-control" required placeholder="Tu nombre y apellido">
+                    <div class="invalid-feedback">Por favor, escribe tu nombre completo.</div>
+                </div>
+
+                <!-- Correo -->
+                <div class="campo-grupo">
+                    <label for="correo" class="form-label">Correo Electrónico:</label>
+                    <input type="email" id="correo" name="correo" class="form-control" required placeholder="CafeAurea@gmail.com">
+                    <div class="invalid-feedback">Escribe un correo válido (debe incluir "@").</div>
+                </div>
+
+                <!-- Asunto (Select) -->
+                <div class="campo-grupo">
+                    <label for="asunto" class="form-label">Asunto o Categoría:</label>
+                    <select id="asunto" name="asunto" class="form-select">
+                        <option value="consulta">Consulta General</option>
+                        <option value="pedidos">Pedidos Especiales</option>
+                        <option value="eventos">Reservación para Eventos</option>
+                    </select>
+                </div>
+
+                <!-- Campo condicional que se muestra solo al elegir 'eventos' -->
+                <div class="campo-grupo" id="grupo-detalles-evento" style="display: none;">
+                    <label for="detalles-evento" class="form-label">Detalles de la reservación / Personas:</label>
+                    <input type="text" id="detalles-evento" name="detalles-evento" class="form-control" placeholder="Ej: Cumpleaños para 15 personas">
+                </div>
+
+                <!-- Preferencia de contacto (Radio Buttons) -->
+                <fieldset>
+                    <legend>Preferencia de Contacto</legend>
+                    <label for="pref-correo" class="radio-opcion">
+                        <input type="radio" id="pref-correo" name="preferencia" value="correo" checked> Respuesta por correo
+                    </label>
+                    <label for="pref-telefono" class="radio-opcion">
+                        <input type="radio" id="pref-telefono" name="preferencia" value="telefono"> Respuesta por llamada
+                    </label>
+                </fieldset>
+
+                <!-- Mensaje -->
+                <div class="campo-grupo">
+                    <label for="mensaje" class="form-label">Mensaje:</label>
+                    <textarea id="mensaje" name="mensaje" class="form-control" rows="4" required placeholder="Escribe tu mensaje aquí..."></textarea>
+                    <div class="invalid-feedback">Por favor, escribe un mensaje.</div>
+                </div>
+
+                <!-- Botón Submit -->
+                <button type="submit">Enviar Mensaje</button>
+
+                <p id="form-mensaje"></p>
+            </form>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Café Aurea. Todos los derechos reservados.</p>
+    </footer>
+
+<audio id="audio-exito" src="audio/exito.mp3"></audio>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="js/jquery.js"></script>
+    <script src="js/app.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,530 @@
+/* ==========================================================================
+   1. VARIABLES (:root) Y RESET BÁSICO
+   ========================================================================== */
+:root {
+    --color-fondo: #FAF6F0;
+    --color-texto: #1A1A1A;
+    --color-primario: #3C2A21;
+    --color-secundario: #D5CEA3;
+    --color-acento: #E5BA73;
+    --color-tarjeta: #FFFFFF;
+    --color-borde: #E0E0E0;
+    --fuente-principal: 'Segoe UI', Arial, sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--fuente-principal);
+    background-color: var(--color-fondo);
+    color: var(--color-texto);
+    line-height: 1.6;
+}
+
+/* ==========================================================================
+   2. JERARQUÍA DE TIPOGRAFÍA
+   ========================================================================== */
+h1 {
+    font-size: 2.2rem;
+    color: var(--color-primario);
+    margin-bottom: 1rem;
+}
+
+h2 {
+    font-size: 1.6rem;
+    color: var(--color-primario);
+    margin-bottom: 0.8rem;
+    border-bottom: 2px solid var(--color-secundario);
+    padding-bottom: 0.3rem;
+    display: inline-block;
+}
+
+h3 {
+    font-size: 1.25rem;
+    color: var(--color-primario);
+    margin-bottom: 0.5rem;
+}
+
+p {
+    font-size: 1rem;
+    margin-bottom: 1rem;
+    color: #444444;
+}
+
+/* ==========================================================================
+   3. FLEXBOX EN HEADER Y NAVEGACIÓN
+   ========================================================================== */
+header {
+    background-color: var(--color-primario);
+    color: var(--color-secundario);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 2rem;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+.logo-container {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+}
+
+.logo-icon {
+    font-size: 2rem;
+}
+
+header h1 {
+    color: var(--color-secundario);
+    font-size: 1.8rem;
+    margin-bottom: 0;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+nav ul {
+    display: flex;
+    list-style: none;
+    gap: 1.5rem;
+}
+
+/* Estado :hover en los enlaces del menú */
+nav a {
+    color: var(--color-fondo);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 1rem;
+    padding: 0.5rem 0.8rem;
+    border-radius: 4px;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+nav a:hover {
+    background-color: var(--color-acento);
+    color: var(--color-primario);
+}
+
+/* ==========================================================================
+   4. ESTRUCTURA Y CONTENIDO PRINCIPAL (<main>)
+   ========================================================================== */
+main {
+    max-width: 1000px;
+    margin: 2.5rem auto;
+    padding: 0 1.5rem;
+}
+
+section {
+    background-color: var(--color-tarjeta);
+    padding: 2rem;
+    margin-bottom: 2rem;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    border-left: 5px solid var(--color-acento);
+}
+
+ul, ol {
+    margin-left: 1.5rem;
+    margin-bottom: 1rem;
+}
+
+li {
+    margin-bottom: 0.5rem;
+}
+
+.galeria-grid {
+    display: flex;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+    margin-top: 1rem;
+}
+
+.galeria-grid img {
+    flex: 1 1 280px;
+    max-width: 100%;
+    height: 220px;
+    object-fit: cover;
+    border-radius: 6px;
+    border: 1px solid var(--color-borde);
+}
+
+/* ==========================================================================
+   5. FORMULARIO EN TIPO TARJETA Y ESTADO :focus
+   ========================================================================== */
+.form-tarjeta {
+    background-color: var(--color-tarjeta);
+    padding: 2.5rem;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+    border: 1px solid var(--color-borde);
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.campo-grupo {
+    margin-bottom: 1.3rem;
+    display: flex;
+    flex-direction: column;
+}
+
+label {
+    font-weight: 600;
+    margin-bottom: 0.4rem;
+    color: var(--color-primario);
+}
+
+/* Estilos de controles de entrada */
+input[type="text"],
+input[type="email"],
+select,
+textarea {
+    width: 100%;
+    padding: 0.8rem;
+    border: 1px solid var(--color-borde);
+    border-radius: 6px;
+    font-size: 1rem;
+    font-family: var(--fuente-principal);
+    background-color: #FAFAFA;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Estado :focus obligatorio en controles de entrada */
+input[type="text"]:focus,
+input[type="email"]:focus,
+select:focus,
+textarea:focus {
+    outline: none;
+    border-color: var(--color-acento);
+    box-shadow: 0 0 6px rgba(229, 186, 115, 0.6);
+    background-color: #FFFFFF;
+}
+
+/* Agrupación Fieldset para Radio Buttons */
+fieldset {
+    border: 1px solid var(--color-borde);
+    border-radius: 6px;
+    padding: 1rem;
+    margin-bottom: 1.3rem;
+}
+
+legend {
+    font-weight: 600;
+    color: var(--color-primario);
+    padding: 0 0.4rem;
+}
+
+.radio-opcion {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 0.5rem;
+    font-weight: normal;
+}
+
+.radio-opcion input[type="radio"] {
+    cursor: pointer;
+}
+
+/* Botón estilizado real */
+button[type="submit"] {
+    background-color: var(--color-primario);
+    color: var(--color-fondo);
+    border: none;
+    padding: 0.9rem 1.8rem;
+    font-size: 1rem;
+    font-weight: bold;
+    border-radius: 6px;
+    cursor: pointer;
+    width: 100%;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+button[type="submit"]:hover {
+    background-color: var(--color-acento);
+    color: var(--color-primario);
+}
+
+/* ==========================================================================
+   6. PIE DE PÁGINA (<footer)
+   ========================================================================== */
+footer {
+    background-color: var(--color-primario);
+    color: var(--color-secundario);
+    text-align: center;
+    padding: 1.5rem 1rem;
+    margin-top: 3rem;
+}
+
+footer p {
+    color: var(--color-secundario);
+    margin-bottom: 0;
+    font-size: 0.9rem;
+}
+
+/* ==========================================================================
+   ESTILOS PARA EL MENÚ CON IMÁGENES
+   ========================================================================== */
+.menu-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+    margin-top: 1.5rem;
+}
+
+.menu-card {
+    background-color: var(--color-tarjeta);
+    border: 1px solid var(--color-borde);
+    border-radius: 8px;
+    overflow: hidden;
+    flex: 1 1 250px; /* Se ajustan automáticamente según el tamaño de la pantalla */
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+    transition: transform 0.3s ease;
+}
+
+.menu-card:hover {
+    transform: translateY(-4px); /* Efecto elevación al pasar el mouse */
+}
+
+.menu-card img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover; /* Evita que las imágenes se deformen */
+}
+
+.menu-info {
+    padding: 1.2rem;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+}
+
+.menu-info h3 {
+    margin-bottom: 0.4rem;
+}
+
+.menu-info p {
+    font-size: 0.95rem;
+    margin-bottom: 1rem;
+    flex-grow: 1;
+}
+
+.precio {
+    font-size: 1.15rem;
+    font-weight: bold;
+    color: var(--color-primario);
+    background-color: var(--color-secundario);
+    padding: 0.3rem 0.6rem;
+    border-radius: 4px;
+    align-self: flex-start;
+}
+
+.exito {
+    color: #27ae60;
+    font-weight: bold;
+    margin-top: 15px;
+    padding: 10px;
+    background-color: #e8f8f5;
+    border-radius: 5px;
+}
+
+/* Widget del Carrito en la Cabecera */
+.cart-widget {
+    background-color: #3c2a21;
+    color: #fff;
+    padding: 0.5rem 1rem;
+    border-radius: 20px;
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+    font-size: 0.95rem;
+}
+
+.monto-widget {
+    background-color: #2e7d32;
+    padding: 0.2rem 0.6rem;
+    border-radius: 12px;
+    font-weight: bold;
+}
+
+/* Item dentro del carrito */
+.item-carrito {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.5rem 0;
+    border-bottom: 1px solid #e0e0e0;
+}
+
+.btn-quitar {
+    background: none;
+    border: none;
+    cursor: pointer;
+    margin-left: 0.5rem;
+}
+
+/* Estilo para las imágenes de los productos del menú */
+.imagen-producto {
+    width: 100%;
+    height: 160px;
+    object-fit: cover;
+    border-radius: 6px;
+    margin-bottom: 0.8rem;
+}
+
+/* Ajuste de imágenes desde la carpeta img/ */
+.imagen-producto {
+    width: 100%;
+    height: 180px;
+    object-fit: cover; /* Ajusta la imagen sin deformarla */
+    border-radius: 8px;
+    margin-bottom: 0.8rem;
+}
+
+
+/* Estilos de mensajes para el formulario */
+#form-mensaje.exito {
+    color: #155724;
+    background-color: #d4edda;
+    border: 1px solid #c3e6cb;
+    padding: 0.8rem;
+    border-radius: 5px;
+    margin-top: 1rem;
+    font-weight: bold;
+}
+
+#form-mensaje.error {
+    color: #721c24;
+    background-color: #f8d7da;
+    border: 1px solid #f5c6cb;
+    padding: 0.8rem;
+    border-radius: 5px;
+    margin-top: 1rem;
+    font-weight: bold;
+}
+
+
+.menu-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    background-color: #fff;
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    padding: 1rem;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+}
+
+.imagen-producto {
+    width: 100%;
+    height: 140px;
+    object-fit: cover;
+    border-radius: 6px;
+    margin-bottom: 0.5rem;
+}
+
+.precio {
+    display: block;
+    font-weight: bold;
+    color: #1a5d1a;
+    margin: 0.5rem 0;
+}
+
+
+/* ==========================================================================
+   ========================================================================== */
+
+/* Botón Hamburguesa oculto por defecto en pantallas grandes */
+.menu-toggle {
+    display: none;
+    background: none;
+    border: none;
+    font-size: 1.8rem;
+    cursor: pointer;
+    color: #3c2a21;
+}
+
+/* Media Query para pantallas pequeñas (Móviles/Tablets) */
+@media (max-width: 768px) {
+    header {
+        position: relative;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+
+    /* Ocultar menú desplegable por defecto */
+    .nav-links {
+        display: none;
+        flex-direction: column;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        background-color: #fdfbf7;
+        box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        padding: 1rem 0;
+        text-align: center;
+        z-index: 1000;
+    }
+
+    /* Clase activa que muestra el menú desplegable */
+    .nav-links.activo {
+        display: flex;
+    }
+}
+
+/* Estilos de botones para multimedia */
+.btn {
+    background-color: #6f4e37;
+    color: #ffffff;
+    border: none;
+    padding: 0.6rem 1.2rem;
+    font-size: 1rem;
+    border-radius: 5px;
+    cursor: pointer;
+    margin-top: 0.8rem;
+    transition: background-color 0.3s ease;
+}
+
+.btn:hover {
+    background-color: #523928;
+}
+
+/* Secciones Multimedia y Canvas */
+.seccion-audio, .seccion-video, .seccion-canvas {
+    margin: 2rem 0;
+    padding: 1.5rem;
+    background-color: #f9f6f0;
+    border-radius: 8px;
+    text-align: center;
+}
+
+#selloCanvas {
+    background-color: transparent;
+    margin-top: 0.5rem;
+}
+
+/* Ajustes para la rejilla de Bootstrap en el menú (Laboratorio 8) */
+#menu .row .card.producto {
+    width: 100%;
+    max-width: none;
+    margin: 0;
+}
+#menu .card-img-top {
+    width: 100%;
+    height: 260px;
+    object-fit: cover;
+}
+
+/* Color de foco de marca en formularios de Bootstrap (Laboratorio 8) */
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--color-acento, #D98E48);
+    box-shadow: 0 0 0 0.25rem rgba(217, 142, 72, 0.25);
+}
